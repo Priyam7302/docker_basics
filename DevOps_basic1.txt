@@ -1,0 +1,92 @@
+﻿Topic 1: Virtualization vs. Containerization 
+
+1)
+docker images
+
+2)
+docker run --rm alpine sh -c "echo 'Hello CDAC Priyam'"
+
+3)
+docker ps
+
+
+Topic 2: Image Pulling, Port Mapping & Detached Mode 
+
+1)
+docker pull nginx:latest
+
+
+2)
+docker run --name test -d -p 8080:80 nginx:latest
+
+3)
+docker ps
+
+4)
+http://localhost:8080
+
+
+
+
+Topic 3: Interacting with Running Containers & The Dockerfile Build Process 
+
+1)
+docker run --name exam-web -d -p 8080:80 nginx:latest
+
+
+2)
+docker exec -it exam-web bash
+
+3)
+cat /usr/share/nginx/html/index.html
+
+
+
+
+Topic 4: Writing a Dockerfile & Building Custom Images 
+
+
+1)
+mkdir nginx_project
+cd nginx_project
+
+
+2)index.html-
+<h1> hello welcome to my website </h1>
+
+
+3) Dockerfile-
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+
+
+4)
+docker build -t my-custom-nginx:1.0 .
+
+
+5)
+docker run -d -p 9999:80 my-custom-nginx:1.0
+
+
+
+
+Topic 5: Image Registries & Docker Swarm Orchestration 
+
+
+1)
+docker swarm init
+
+
+2)
+docker service create --name nginx-service --replicas 1 -p 9999:80 nginx:latest
+
+
+3)
+docker service ls
+
+
+4)
+docker service scale nginx-service=10
+
+5)
+docker service ps nginx-service
